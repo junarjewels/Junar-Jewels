@@ -1,1099 +1,765 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Discover JUNAR JEWELS. Explore thoughtfully designed 925 sterling silver jewellery, made for your moments.">
+  <title>JUNAR JEWELS | 925 Sterling Silver Rings</title>
 
-    <meta name="theme-color" content="#f5f1e9">
+  <meta
+    name="description"
+    content="Discover JUNAR JEWELS — contemporary 925 sterling silver rings for men and women. Designed with character. Made to be remembered."
+  >
 
-    <meta property="og:title" content="JUNAR JEWELS | Modern Silver Luxury">
-    <meta property="og:description" content="Discover the timeless beauty of 925 sterling silver jewellery.">
-    <meta property="og:type" content="website">
+  <meta name="theme-color" content="#111111">
 
-    <title>JUNAR JEWELS | Modern Silver Luxury</title>
+  <meta property="og:title" content="JUNAR JEWELS — The Art of Silver">
+  <meta
+    property="og:description"
+    content="Explore contemporary 925 sterling silver rings for men and women."
+  >
+  <meta property="og:type" content="website">
 
-    <!-- FONTS -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
 
-    <!-- STYLESHEET -->
-    <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- ANNOUNCEMENT BAR -->
-    <div class="announcement-bar">
-        THE ART OF SILVER · DISCOVER JUNAR JEWELS
+  <!-- ANNOUNCEMENT -->
+
+  <div class="announcement-bar">
+    925 STERLING SILVER · DESIGNED TO BE REMEMBERED
+  </div>
+
+
+  <!-- HEADER -->
+
+  <header class="site-header">
+
+    <div class="header-inner">
+
+      <a href="#home" class="logo" aria-label="JUNAR JEWELS home">
+        <img
+          src="assets/junar-logo.PNG"
+          alt="JUNAR JEWELS"
+        >
+      </a>
+
+      <nav class="main-nav" id="mainNav">
+
+        <a href="#home">Home</a>
+
+        <a href="#collections">Collections</a>
+
+        <a href="#mens-rings">Men</a>
+
+        <a href="#womens-rings">Women</a>
+
+        <a href="#about">Our Story</a>
+
+        <a href="#contact">Contact</a>
+
+      </nav>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mainNav"
+      >
+        <span>☰</span>
+      </button>
+
+    </div>
+
+  </header>
+
+
+  <main>
+
+    <!-- CINEMATIC VIDEO HERO -->
+
+    <section class="hero hero-video" id="home">
+
+      <video
+        class="hero-video-background"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster="assets/hero-jewellery.jpg"
+        aria-label="Cinematic JUNAR JEWELS silver ring presentation"
+      >
+
+        <source
+          src="assets/junar-hero.mp4"
+          type="video/mp4"
+        >
+
+        Your browser does not support HTML video.
+
+      </video>
+
+      <div class="hero-video-overlay"></div>
+
+      <div class="hero-content">
+
+        <p class="eyebrow">
+          THE ART OF SILVER
+        </p>
+
+        <h1>
+          Designed to<br>
+          <em>be remembered.</em>
+        </h1>
+
+        <p>
+          Discover contemporary 925 sterling silver rings.
+          A statement of character, crafted for individuality.
+        </p>
+
+        <a href="#collections" class="primary-button">
+          EXPLORE COLLECTION
+        </a>
+
+      </div>
+
+      <div class="hero-video-caption">
+        JUNAR JEWELS · 925 STERLING SILVER
+      </div>
+
+      <a
+        href="#collections"
+        class="hero-scroll"
+        aria-label="Scroll to collections"
+      >
+        <span>DISCOVER JUNAR</span>
+        <span class="scroll-line"></span>
+      </a>
+
+    </section>
+
+
+    <!-- BRAND INTRODUCTION -->
+
+    <section class="brand-intro reveal">
+
+      <p class="eyebrow">
+        A DIFFERENT KIND OF EXPRESSION
+      </p>
+
+      <h2>
+        Not made to follow.<br>
+        <em>Made to stand apart.</em>
+      </h2>
+
+      <p>
+        At JUNAR JEWELS, we believe jewellery is more than
+        an accessory. It is a reflection of identity,
+        confidence and personal expression.
+      </p>
+
+    </section>
+
+
+    <!-- COLLECTIONS -->
+
+    <section class="collections" id="collections">
+
+      <div class="section-heading reveal">
+
+        <p class="eyebrow">
+          DISCOVER JUNAR
+        </p>
+
+        <h2>
+          The Collections
+        </h2>
+
+        <p>
+          Explore our selection of contemporary sterling
+          silver rings.
+        </p>
+
+      </div>
+
+
+      <div class="collections-grid">
+
+        <!-- WOMEN -->
+
+        <a
+          href="#womens-rings"
+          class="collection-card reveal"
+        >
+
+          <img
+            src="assets/womens-rings.jpg"
+            alt="JUNAR JEWELS women's sterling silver rings"
+            loading="lazy"
+          >
+
+          <div class="collection-overlay">
+
+            <p class="eyebrow">
+              THE COLLECTION
+            </p>
+
+            <h3>Women's Rings</h3>
+
+            <span>EXPLORE COLLECTION →</span>
+
+          </div>
+
+        </a>
+
+
+        <!-- MEN -->
+
+        <a
+          href="#mens-rings"
+          class="collection-card reveal"
+        >
+
+          <img
+            src="assets/mens-rings.jpg"
+            alt="JUNAR JEWELS men's sterling silver rings"
+            loading="lazy"
+          >
+
+          <div class="collection-overlay">
+
+            <p class="eyebrow">
+              THE COLLECTION
+            </p>
+
+            <h3>Men's Rings</h3>
+
+            <span>EXPLORE COLLECTION →</span>
+
+          </div>
+
+        </a>
+
+      </div>
+
+    </section>
+
+
+    <!-- EDITORIAL SECTION -->
+
+    <section class="editorial-moment">
+
+      <div class="editorial-image">
+
+        <img
+          src="assets/hero-jewellery.jpg"
+          alt="JUNAR JEWELS silver jewellery editorial"
+          loading="lazy"
+        >
+
+      </div>
+
+      <div class="editorial-content reveal">
+
+        <p class="eyebrow">
+          THE JUNAR STANDARD
+        </p>
+
+        <h2>
+          Details make<br>
+          <em>the difference.</em>
+        </h2>
+
+        <p>
+          From the first impression to the smallest detail,
+          every ring should feel considered.
+          Discover the character of 925 sterling silver.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- WOMEN'S RINGS -->
+
+    <section class="product-section" id="womens-rings">
+
+      <div class="section-heading reveal">
+
+        <p class="eyebrow">
+          JUNAR WOMEN
+        </p>
+
+        <h2>
+          Women's Rings
+        </h2>
+
+        <p>
+          Distinctive designs. Understated elegance.
+        </p>
+
+      </div>
+
+
+      <div class="product-grid">
+
+
+        <!-- WOMEN PRODUCT 1 -->
+
+        <article class="product-card reveal">
+
+          <div class="product-image">
+
+            <img
+              src="assets/ring-r1.jpg"
+              alt="Women's sterling silver ring design one"
+              loading="lazy"
+            >
+
+          </div>
+
+          <div class="product-info">
+
+            <p class="eyebrow">JUNAR WOMEN</p>
+
+            <h3>Signature Ring</h3>
+
+            <p>925 Sterling Silver</p>
+
+            <a
+              class="whatsapp-link"
+              href="https://wa.me/919180251759?text=Hello%20JUNAR%20JEWELS%2C%20I%20am%20interested%20in%20the%20Signature%20Ring."
+              target="_blank"
+              rel="noopener"
+            >
+              ENQUIRE NOW →
+            </a>
+
+          </div>
+
+        </article>
+
+
+        <!-- WOMEN PRODUCT 2 -->
+
+        <article class="product-card reveal">
+
+          <div class="product-image">
+
+            <img
+              src="assets/ring-r2.jpg"
+              alt="Women's sterling silver ring design two"
+              loading="lazy"
+            >
+
+          </div>
+
+          <div class="product-info">
+
+            <p class="eyebrow">JUNAR WOMEN</p>
+
+            <h3>Classic Ring</h3>
+
+            <p>925 Sterling Silver</p>
+
+            <a
+              class="whatsapp-link"
+              href="https://wa.me/919180251759?text=Hello%20JUNAR%20JEWELS%2C%20I%20am%20interested%20in%20the%20Classic%20Ring."
+              target="_blank"
+              rel="noopener"
+            >
+              ENQUIRE NOW →
+            </a>
+
+          </div>
+
+        </article>
+
+
+        <!-- WOMEN PRODUCT 3 -->
+
+        <article class="product-card reveal">
+
+          <div class="product-image">
+
+            <img
+              src="assets/ring-r3.jpg"
+              alt="Women's sterling silver ring design three"
+              loading="lazy"
+            >
+
+          </div>
+
+          <div class="product-info">
+
+            <p class="eyebrow">JUNAR WOMEN</p>
+
+            <h3>Elegance Ring</h3>
+
+            <p>925 Sterling Silver</p>
+
+            <a
+              class="whatsapp-link"
+              href="https://wa.me/919180251759?text=Hello%20JUNAR%20JEWELS%2C%20I%20am%20interested%20in%20the%20Elegance%20Ring."
+              target="_blank"
+              rel="noopener"
+            >
+              ENQUIRE NOW →
+            </a>
+
+          </div>
+
+        </article>
+
+
+      </div>
+
+    </section>
+
+
+    <!-- MEN'S RINGS -->
+
+    <section class="product-section" id="mens-rings">
+
+      <div class="section-heading reveal">
+
+        <p class="eyebrow">
+          JUNAR MEN
+        </p>
+
+        <h2>
+          Men's Rings
+        </h2>
+
+        <p>
+          Strong forms. Refined details. Timeless character.
+        </p>
+
+      </div>
+
+
+      <div class="product-grid">
+
+
+        <!-- MEN PRODUCT 1 -->
+
+        <article class="product-card reveal">
+
+          <div class="product-image">
+
+            <img
+              src="assets/mens-ring-m1.jpg"
+              alt="Men's sterling silver ring design one"
+              loading="lazy"
+            >
+
+          </div>
+
+          <div class="product-info">
+
+            <p class="eyebrow">JUNAR MEN</p>
+
+            <h3>Legacy Ring</h3>
+
+            <p>925 Sterling Silver</p>
+
+            <a
+              class="whatsapp-link"
+              href="https://wa.me/919180251759?text=Hello%20JUNAR%20JEWELS%2C%20I%20am%20interested%20in%20the%20Legacy%20Ring."
+              target="_blank"
+              rel="noopener"
+            >
+              ENQUIRE NOW →
+            </a>
+
+          </div>
+
+        </article>
+
+
+        <!-- MEN PRODUCT 2 -->
+
+        <article class="product-card reveal">
+
+          <div class="product-image">
+
+            <img
+              src="assets/mens-ring-m2.jpg"
+              alt="Men's sterling silver ring design two"
+              loading="lazy"
+            >
+
+          </div>
+
+          <div class="product-info">
+
+            <p class="eyebrow">JUNAR MEN</p>
+
+            <h3>Essential Ring</h3>
+
+            <p>925 Sterling Silver</p>
+
+            <a
+              class="whatsapp-link"
+              href="https://wa.me/919180251759?text=Hello%20JUNAR%20JEWELS%2C%20I%20am%20interested%20in%20the%20Essential%20Ring."
+              target="_blank"
+              rel="noopener"
+            >
+              ENQUIRE NOW →
+            </a>
+
+          </div>
+
+        </article>
+
+
+        <!-- MEN PRODUCT 3 -->
+
+        <article class="product-card reveal">
+
+          <div class="product-image">
+
+            <img
+              src="assets/mens-ring-m3.jpg"
+              alt="Men's sterling silver ring design three"
+              loading="lazy"
+            >
+
+          </div>
+
+          <div class="product-info">
+
+            <p class="eyebrow">JUNAR MEN</p>
+
+            <h3>Statement Ring</h3>
+
+            <p>925 Sterling Silver</p>
+
+            <a
+              class="whatsapp-link"
+              href="https://wa.me/919180251759?text=Hello%20JUNAR%20JEWELS%2C%20I%20am%20interested%20in%20the%20Statement%20Ring."
+              target="_blank"
+              rel="noopener"
+            >
+              ENQUIRE NOW →
+            </a>
+
+          </div>
+
+        </article>
+
+
+      </div>
+
+    </section>
+
+
+    <!-- BRAND STORY -->
+
+    <section class="about-section" id="about">
+
+      <div class="about-inner reveal">
+
+        <p class="eyebrow">
+          OUR PHILOSOPHY
+        </p>
+
+        <h2>
+          Silver with<br>
+          <em>an identity.</em>
+        </h2>
+
+        <p>
+          JUNAR JEWELS was created around a simple idea:
+          jewellery should express who you are.
+        </p>
+
+        <p>
+          We focus on contemporary 925 sterling silver
+          designs that bring together individuality,
+          thoughtful details and lasting style.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- BRAND VALUES -->
+
+    <section class="values-section">
+
+      <div class="section-heading reveal">
+
+        <p class="eyebrow">
+          THE JUNAR PROMISE
+        </p>
+
+        <h2>
+          Made with intention.
+        </h2>
+
+      </div>
+
+
+      <div class="values-grid">
+
+        <div class="value-card reveal">
+
+          <h3>925 Silver</h3>
+
+          <p>
+            Jewellery made with 925 sterling silver.
+          </p>
+
+        </div>
+
+
+        <div class="value-card reveal">
+
+          <h3>Thoughtful Design</h3>
+
+          <p>
+            Contemporary designs with attention to detail.
+          </p>
+
+        </div>
+
+
+        <div class="value-card reveal">
+
+          <h3>Personal Expression</h3>
+
+          <p>
+            Jewellery that reflects your individuality.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- CONTACT -->
+
+    <section class="contact-section" id="contact">
+
+      <p class="eyebrow">
+        CONNECT WITH JUNAR
+      </p>
+
+      <h2>
+        Your next signature piece awaits.
+      </h2>
+
+      <p>
+        Have a question about a ring, product availability
+        or sizing? Connect with our team.
+      </p>
+
+      <div class="contact-links">
+
+        <a
+          href="https://wa.me/919180251759?text=Hello%20JUNAR%20JEWELS%2C%20I%20would%20like%20to%20know%20more%20about%20your%20rings."
+          class="primary-button"
+          target="_blank"
+          rel="noopener"
+        >
+          CHAT ON WHATSAPP
+        </a>
+
+        <a
+          href="https://www.instagram.com/junar_jewels/"
+          class="secondary-button"
+          target="_blank"
+          rel="noopener"
+        >
+          FOLLOW ON INSTAGRAM
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+
+  <footer class="site-footer">
+
+    <div class="footer-top">
+
+      <div class="footer-brand">
+
+        <a href="#home" class="logo">
+          <img
+            src="assets/junar-logo.PNG"
+            alt="JUNAR JEWELS"
+            loading="lazy"
+          >
+        </a>
+
+        <p>
+          Contemporary 925 sterling silver jewellery.
+          Designed to be remembered.
+        </p>
+
+      </div>
+
+
+      <div class="footer-links">
+
+        <a href="#home">Home</a>
+
+        <a href="#collections">Collections</a>
+
+        <a href="#mens-rings">Men's Rings</a>
+
+        <a href="#womens-rings">Women's Rings</a>
+
+        <a href="#about">Our Story</a>
+
+        <a
+          href="https://www.instagram.com/junar_jewels/"
+          target="_blank"
+          rel="noopener"
+        >
+          Instagram
+        </a>
+
+      </div>
+
     </div>
 
 
-    <!-- HEADER -->
-    <header class="site-header">
+    <div class="copyright">
 
-        <a href="#home" class="brand-logo" aria-label="Junar Jewels home">
-            <img
-                src="assets/junar-logo.PNG"
-                alt="JUNAR JEWELS"
-                class="logo-image"
-            >
-        </a>
+      © <span id="year">2026</span> JUNAR JEWELS.
+      ALL RIGHTS RESERVED.
 
-        <button
-            class="menu-toggle"
-            aria-label="Open navigation"
-            aria-expanded="false"
-            type="button"
-        >
-            ☰
-        </button>
+    </div>
 
-        <nav class="main-nav" aria-label="Main navigation">
-            <a href="#home">HOME</a>
-            <a href="#collections">COLLECTIONS</a>
-            <a href="#women">WOMEN</a>
-            <a href="#men">MEN</a>
-            <a href="#about">OUR STORY</a>
-        </nav>
+  </footer>
 
-        <div class="header-actions">
 
-            <button
-                class="search-button"
-                aria-label="Search jewellery"
-                type="button"
-            >
-                SEARCH
-            </button>
+  <!-- JAVASCRIPT -->
 
-            <a href="#contact" class="bag-button">
-                CONTACT
-            </a>
-
-        </div>
-
-    </header>
-
-
-    <main>
-
-        <!-- =====================================
-             CINEMATIC HERO
-        ====================================== -->
-
-        <section class="hero cinematic-hero" id="home">
-
-            <div class="hero-content">
-
-                <p class="eyebrow hero-eyebrow">
-                    THE ART OF EVERYDAY ELEGANCE
-                </p>
-
-                <h1>
-                    More than<br>
-                    <span>silver.</span>
-                </h1>
-
-                <p class="hero-description">
-                    A statement of individuality.
-                    A reflection of you.
-                    Discover the timeless beauty of 925 sterling silver.
-                </p>
-
-                <a href="#collections" class="primary-button">
-                    DISCOVER JUNAR
-                </a>
-
-                <span class="hero-edition">
-                    JUNAR JEWELS · EST. 2026
-                </span>
-
-            </div>
-
-
-            <div class="hero-image cinematic-image">
-
-                <img
-                    src="assets/hero-jewellery.jpg"
-                    alt="JUNAR JEWELS silver jewellery"
-                    fetchpriority="high"
-                >
-
-                <div class="hero-image-caption">
-                    <span>01 — THE SIGNATURE COLLECTION</span>
-                    <span>925 STERLING SILVER</span>
-                </div>
-
-            </div>
-
-
-            <div class="hero-scroll">
-                SCROLL TO DISCOVER
-                <span>↓</span>
-            </div>
-
-        </section>
-
-
-        <!-- =====================================
-             BRAND STATEMENT
-        ====================================== -->
-
-        <section class="brand-intro editorial-intro">
-
-            <p class="eyebrow">
-                A DIFFERENT KIND OF EXPRESSION
-            </p>
-
-            <h2>
-                Not made to follow.<br>
-                <em>Made to be remembered.</em>
-            </h2>
-
-            <p>
-                Jewellery is personal. Every detail tells a story.
-                At JUNAR, we bring together thoughtful design
-                and the enduring beauty of silver.
-            </p>
-
-        </section>
-
-
-        <!-- =====================================
-             PINNED CINEMATIC SCROLL EXPERIENCE
-        ====================================== -->
-
-        <section
-            class="scroll-story"
-            id="junar-experience"
-            aria-label="The JUNAR jewellery experience"
-        >
-
-            <div class="scroll-story-stage">
-
-                <!-- FIXED JEWELLERY IMAGE -->
-
-                <div class="scroll-story-image">
-
-                    <img
-                        src="assets/hero-jewellery.jpg"
-                        alt="Close-up of JUNAR JEWELS sterling silver jewellery"
-                        loading="lazy"
-                    >
-
-                </div>
-
-
-                <!-- IMAGE OVERLAY -->
-
-                <div class="scroll-story-shade"></div>
-
-
-                <!-- TOP LABELS -->
-
-                <div class="scroll-story-top">
-
-                    <span>JUNAR JEWELS</span>
-
-                    <span>THE ART OF SILVER</span>
-
-                </div>
-
-
-                <!-- SCROLL STORY CHAPTERS -->
-
-                <div class="scroll-story-content">
-
-
-                    <!-- CHAPTER 1 -->
-
-                    <article
-                        class="story-panel active"
-                        data-story-step="0"
-                    >
-
-                        <p class="eyebrow">
-                            01 — THE FORM
-                        </p>
-
-                        <h2>
-                            Beauty in<br>
-                            <em>every curve.</em>
-                        </h2>
-
-                        <p>
-                            Every piece begins with a form.
-                            Every detail has a purpose.
-                        </p>
-
-                    </article>
-
-
-                    <!-- CHAPTER 2 -->
-
-                    <article
-                        class="story-panel"
-                        data-story-step="1"
-                    >
-
-                        <p class="eyebrow">
-                            02 — THE DETAIL
-                        </p>
-
-                        <h2>
-                            Look closer.<br>
-                            <em>Feel the difference.</em>
-                        </h2>
-
-                        <p>
-                            Discover the character, finish and enduring
-                            appeal of 925 sterling silver.
-                        </p>
-
-                    </article>
-
-
-                    <!-- CHAPTER 3 -->
-
-                    <article
-                        class="story-panel"
-                        data-story-step="2"
-                    >
-
-                        <p class="eyebrow">
-                            03 — THE SIGNATURE
-                        </p>
-
-                        <h2>
-                            Make it<br>
-                            <em>your signature.</em>
-                        </h2>
-
-                        <p>
-                            Not just an accessory.
-                            An expression of individuality.
-                        </p>
-
-                        <a href="#collections" class="primary-button">
-                            EXPLORE THE COLLECTION
-                        </a>
-
-                    </article>
-
-                </div>
-
-
-                <!-- SCROLL PROGRESS -->
-
-                <div class="scroll-story-bottom">
-
-                    <span class="story-progress-label">
-                        SCROLL TO EXPERIENCE
-                    </span>
-
-                    <div class="story-progress-track">
-                        <span class="story-progress-fill"></span>
-                    </div>
-
-                    <span class="story-progress-number">
-                        01 / 03
-                    </span>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =====================================
-             COLLECTIONS
-        ====================================== -->
-
-        <section
-            class="collections section-padding"
-            id="collections"
-        >
-
-            <div class="section-heading">
-
-                <p class="eyebrow">
-                    EXPLORE THE WORLD OF JUNAR
-                </p>
-
-                <h2>
-                    Find Your Signature
-                </h2>
-
-                <p>
-                    Four collections. Endless expressions.
-                </p>
-
-            </div>
-
-
-            <div class="collection-grid">
-
-
-                <!-- WOMEN -->
-
-                <a href="#women" class="collection-card">
-
-                    <img
-                        src="assets/womens-rings.jpg"
-                        alt="Women's silver rings"
-                        loading="lazy"
-                    >
-
-                    <div class="collection-overlay">
-
-                        <p>01 / COLLECTION</p>
-
-                        <h3>Women's Rings</h3>
-
-                        <span>DISCOVER COLLECTION →</span>
-
-                    </div>
-
-                </a>
-
-
-                <!-- MEN -->
-
-                <a href="#men" class="collection-card">
-
-                    <img
-                        src="assets/mens-rings.jpg"
-                        alt="Men's silver rings"
-                        loading="lazy"
-                    >
-
-                    <div class="collection-overlay">
-
-                        <p>02 / COLLECTION</p>
-
-                        <h3>Men's Rings</h3>
-
-                        <span>DISCOVER COLLECTION →</span>
-
-                    </div>
-
-                </a>
-
-
-                <!-- EARRINGS -->
-
-                <a href="#earrings" class="collection-card">
-
-                    <img
-                        src="assets/earrings.jpg"
-                        alt="Silver earrings"
-                        loading="lazy"
-                    >
-
-                    <div class="collection-overlay">
-
-                        <p>03 / COLLECTION</p>
-
-                        <h3>Earrings</h3>
-
-                        <span>DISCOVER COLLECTION →</span>
-
-                    </div>
-
-                </a>
-
-
-                <!-- BRACELETS -->
-
-                <a href="#bracelets" class="collection-card">
-
-                    <img
-                        src="assets/bracelets.jpg"
-                        alt="Silver bracelets"
-                        loading="lazy"
-                    >
-
-                    <div class="collection-overlay">
-
-                        <p>04 / COLLECTION</p>
-
-                        <h3>Bracelets</h3>
-
-                        <span>DISCOVER COLLECTION →</span>
-
-                    </div>
-
-                </a>
-
-            </div>
-
-        </section>
-
-
-        <!-- =====================================
-             EDITORIAL BRAND MOMENT
-        ====================================== -->
-
-        <section class="editorial-moment">
-
-            <div class="editorial-moment-content">
-
-                <p class="eyebrow">
-                    THE JUNAR STANDARD
-                </p>
-
-                <h2>
-                    The beauty<br>
-                    is in the <em>details.</em>
-                </h2>
-
-                <p>
-                    Designed with intention.
-                    Crafted around the character of silver.
-                </p>
-
-                <a href="#about" class="text-link">
-                    DISCOVER OUR PHILOSOPHY →
-                </a>
-
-            </div>
-
-
-            <div class="editorial-moment-image">
-
-                <img
-                    src="assets/hero-jewellery.jpg"
-                    alt="JUNAR jewellery editorial detail"
-                    loading="lazy"
-                >
-
-            </div>
-
-        </section>
-
-
-        <!-- =====================================
-             WOMEN'S RINGS
-        ====================================== -->
-
-        <section
-            class="product-section section-padding"
-            id="women"
-        >
-
-            <div class="section-heading">
-
-                <p class="eyebrow">COLLECTION 01</p>
-
-                <h2>Women's Rings</h2>
-
-                <p>Subtle details. Timeless beauty.</p>
-
-            </div>
-
-
-            <div class="product-grid">
-
-
-                <article class="product-card">
-
-                    <img
-                        src="assets/ring-r1.jpg"
-                        alt="Solitaire silver ring"
-                        loading="lazy"
-                    >
-
-                    <div class="product-info">
-
-                        <span>R1</span>
-
-                        <h3>Solitaire Ring</h3>
-
-                        <p>925 Sterling Silver</p>
-
-                        <a href="#contact">ENQUIRE NOW →</a>
-
-                    </div>
-
-                </article>
-
-
-                <article class="product-card">
-
-                    <img
-                        src="assets/ring-r2.jpg"
-                        alt="Wave silver ring"
-                        loading="lazy"
-                    >
-
-                    <div class="product-info">
-
-                        <span>R2</span>
-
-                        <h3>Wave Ring</h3>
-
-                        <p>Stone Pavé Design</p>
-
-                        <a href="#contact">ENQUIRE NOW →</a>
-
-                    </div>
-
-                </article>
-
-
-                <article class="product-card">
-
-                    <img
-                        src="assets/ring-r3.jpg"
-                        alt="Minimal silver ring"
-                        loading="lazy"
-                    >
-
-                    <div class="product-info">
-
-                        <span>R3</span>
-
-                        <h3>Minimal Ring</h3>
-
-                        <p>925 Sterling Silver</p>
-
-                        <a href="#contact">ENQUIRE NOW →</a>
-
-                    </div>
-
-                </article>
-
-            </div>
-
-        </section>
-
-
-        <!-- =====================================
-             MEN'S RINGS
-        ====================================== -->
-
-        <section
-            class="product-section dark-section section-padding"
-            id="men"
-        >
-
-            <div class="section-heading">
-
-                <p class="eyebrow">COLLECTION 02</p>
-
-                <h2>Men's Rings</h2>
-
-                <p>Defined by character.</p>
-
-            </div>
-
-
-            <div class="product-grid">
-
-
-                <article class="product-card">
-
-                    <img
-                        src="assets/mens-ring-m1.jpg"
-                        alt="Masculine Stone men's ring"
-                        loading="lazy"
-                    >
-
-                    <div class="product-info">
-
-                        <span>M1</span>
-
-                        <h3>Masculine Stone</h3>
-
-                        <p>CZ / American Diamond</p>
-
-                        <a href="#contact">ENQUIRE NOW →</a>
-
-                    </div>
-
-                </article>
-
-
-                <article class="product-card">
-
-                    <img
-                        src="assets/mens-ring-m2.jpg"
-                        alt="Modern Geometry men's ring"
-                        loading="lazy"
-                    >
-
-                    <div class="product-info">
-
-                        <span>M2</span>
-
-                        <h3>Modern Geometry</h3>
-
-                        <p>Geometric Design</p>
-
-                        <a href="#contact">ENQUIRE NOW →</a>
-
-                    </div>
-
-                </article>
-
-
-                <article class="product-card">
-
-                    <img
-                        src="assets/mens-ring-m3.jpg"
-                        alt="Organic Wave men's ring"
-                        loading="lazy"
-                    >
-
-                    <div class="product-info">
-
-                        <span>M3</span>
-
-                        <h3>Organic Wave</h3>
-
-                        <p>Polished Silver Design</p>
-
-                        <a href="#contact">ENQUIRE NOW →</a>
-
-                    </div>
-
-                </article>
-
-            </div>
-
-        </section>
-
-
-        <!-- =====================================
-             EARRINGS
-        ====================================== -->
-
-        <section
-            class="product-section section-padding"
-            id="earrings"
-        >
-
-            <div class="section-heading">
-
-                <p class="eyebrow">COLLECTION 03</p>
-
-                <h2>Earrings</h2>
-
-                <p>A little detail makes a statement.</p>
-
-            </div>
-
-
-            <div class="product-grid">
-
-
-                <article class="product-card">
-
-                    <img
-                        src="assets/earring-e1.jpg"
-                        alt="Classic Huggie Hoops"
-                        loading="lazy"
-                    >
-
-                    <div class="product-info">
-
-                        <span>E1</span>
-
-                        <h3>Classic Huggie Hoops</h3>
-
-                        <p>925 Sterling Silver</p>
-
-                        <a href="#contact">ENQUIRE NOW →</a>
-
-                    </div>
-
-                </article>
-
-
-                <article class="product-card">
-
-                    <img
-                        src="assets/earring-e2.jpg"
-                        alt="Hoops with Round Stone"
-                        loading="lazy"
-                    >
-
-                    <div class="product-info">
-
-                        <span>E2</span>
-
-                        <h3>Hoops with Round Stone</h3>
-
-                        <p>Stone Detail</p>
-
-                        <a href="#contact">ENQUIRE NOW →</a>
-
-                    </div>
-
-                </article>
-
-
-                <article class="product-card">
-
-                    <img
-                        src="assets/earring-e3.jpg"
-                        alt="Green Drop Earrings"
-                        loading="lazy"
-                    >
-
-                    <div class="product-info">
-
-                        <span>E3</span>
-
-                        <h3>Green Drop Earrings</h3>
-
-                        <p>Green Stone</p>
-
-                        <a href="#contact">ENQUIRE NOW →</a>
-
-                    </div>
-
-                </article>
-
-
-                <article class="product-card">
-
-                    <img
-                        src="assets/earring-e4.jpg"
-                        alt="White Teardrop Earrings"
-                        loading="lazy"
-                    >
-
-                    <div class="product-info">
-
-                        <span>E4</span>
-
-                        <h3>White Teardrop</h3>
-
-                        <p>White Stone</p>
-
-                        <a href="#contact">ENQUIRE NOW →</a>
-
-                    </div>
-
-                </article>
-
-
-                <article class="product-card">
-
-                    <img
-                        src="assets/earring-e5.jpg"
-                        alt="Blue Teardrop Earrings"
-                        loading="lazy"
-                    >
-
-                    <div class="product-info">
-
-                        <span>E5</span>
-
-                        <h3>Blue Teardrop</h3>
-
-                        <p>Blue Stone</p>
-
-                        <a href="#contact">ENQUIRE NOW →</a>
-
-                    </div>
-
-                </article>
-
-
-                <article class="product-card">
-
-                    <img
-                        src="assets/earring-e6.jpg"
-                        alt="Star Hoop Earrings"
-                        loading="lazy"
-                    >
-
-                    <div class="product-info">
-
-                        <span>E6</span>
-
-                        <h3>Star Hoop Earrings</h3>
-
-                        <p>Unisex Design</p>
-
-                        <a href="#contact">ENQUIRE NOW →</a>
-
-                    </div>
-
-                </article>
-
-            </div>
-
-        </section>
-
-
-        <!-- =====================================
-             BRACELETS
-        ====================================== -->
-
-        <section
-            class="product-section dark-section section-padding"
-            id="bracelets"
-        >
-
-            <div class="section-heading">
-
-                <p class="eyebrow">COLLECTION 04</p>
-
-                <h2>Bracelets</h2>
-
-                <p>Designed to be worn every day.</p>
-
-            </div>
-
-
-            <div class="product-grid">
-
-
-                <article class="product-card">
-
-                    <img
-                        src="assets/bracelet-b1.jpg"
-                        alt="Snake Chain Bracelet"
-                        loading="lazy"
-                    >
-
-                    <div class="product-info">
-
-                        <span>B1</span>
-
-                        <h3>Snake Chain Bracelet</h3>
-
-                        <p>Unisex · 925 Silver</p>
-
-                        <a href="#contact">ENQUIRE NOW →</a>
-
-                    </div>
-
-                </article>
-
-
-                <article class="product-card">
-
-                    <img
-                        src="assets/bracelet-b2.jpg"
-                        alt="Curb Chain Bracelet"
-                        loading="lazy"
-                    >
-
-                    <div class="product-info">
-
-                        <span>B2</span>
-
-                        <h3>Curb Chain Bracelet</h3>
-
-                        <p>Unisex · 925 Silver</p>
-
-                        <a href="#contact">ENQUIRE NOW →</a>
-
-                    </div>
-
-                </article>
-
-            </div>
-
-        </section>
-
-
-        <!-- =====================================
-             BRAND PHILOSOPHY
-        ====================================== -->
-
-        <section
-            class="about-section section-padding"
-            id="about"
-        >
-
-            <p class="eyebrow">
-                THE JUNAR PHILOSOPHY
-            </p>
-
-            <h2>
-                Made for your moments.<br>
-                <em>Designed to last.</em>
-            </h2>
-
-            <p>
-                At JUNAR JEWELS, we believe in the beauty of
-                thoughtful design and the timeless appeal of silver.
-                Every piece is an expression of individuality.
-            </p>
-
-        </section>
-
-
-        <!-- =====================================
-             BRAND VALUES
-        ====================================== -->
-
-        <section class="brand-values">
-
-            <div class="brand-value">
-
-                <span>01</span>
-
-                <h3>925 Sterling Silver</h3>
-
-                <p>
-                    Discover our silver jewellery collection.
-                </p>
-
-            </div>
-
-
-            <div class="brand-value">
-
-                <span>02</span>
-
-                <h3>Thoughtful Design</h3>
-
-                <p>
-                    Details that make every piece distinctive.
-                </p>
-
-            </div>
-
-
-            <div class="brand-value">
-
-                <span>03</span>
-
-                <h3>Made to Express</h3>
-
-                <p>
-                    Jewellery that reflects your individuality.
-                </p>
-
-            </div>
-
-        </section>
-
-
-        <!-- =====================================
-             CONTACT
-        ====================================== -->
-
-        <section
-            class="contact-section"
-            id="contact"
-        >
-
-            <p class="eyebrow">
-                LET'S CONNECT
-            </p>
-
-            <h2>
-                Find your next favourite piece.
-            </h2>
-
-            <p>
-                Have a question about our collection?
-                Connect with JUNAR JEWELS.
-            </p>
-
-
-            <!-- WHATSAPP -->
-
-            <a
-                href="https://wa.me/919180251759?text=Hello%20JUNAR%20JEWELS%2C%20I%20would%20like%20to%20know%20more%20about%20your%20collection."
-                class="primary-button whatsapp-link"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                CONNECT ON WHATSAPP
-            </a>
-
-
-            <!-- INSTAGRAM -->
-
-            <div class="contact-social">
-
-                <p>
-                    FOLLOW OUR WORLD
-                </p>
-
-                <a
-                    href="https://www.instagram.com/junar_jewels/"
-                    class="text-link instagram-link"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    FOLLOW JUNAR ON INSTAGRAM ↗
-                </a>
-
-            </div>
-
-        </section>
-
-    </main>
-
-
-    <!-- =====================================
-         FOOTER
-    ====================================== -->
-
-    <footer class="site-footer">
-
-        <a href="#home" aria-label="Back to top">
-
-            <img
-                src="assets/junar-logo.PNG"
-                alt="JUNAR JEWELS"
-                class="footer-logo"
-            >
-
-        </a>
-
-
-        <p>Silver, Refined.</p>
-
-
-        <div class="footer-links">
-
-            <a href="#home">HOME</a>
-
-            <a href="#collections">COLLECTIONS</a>
-
-            <a href="#about">OUR STORY</a>
-
-            <a href="#contact">CONTACT</a>
-
-            <a
-                href="https://www.instagram.com/junar_jewels/"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                INSTAGRAM ↗
-            </a>
-
-        </div>
-
-
-        <p class="copyright">
-            © <span id="year">2026</span> JUNAR JEWELS.
-            ALL RIGHTS RESERVED.
-        </p>
-
-    </footer>
-
-
-    <!-- JAVASCRIPT -->
-
-    <script src="script.js"></script>
+  <script src="script.js"></script>
 
 </body>
 </html>
