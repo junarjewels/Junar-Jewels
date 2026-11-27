@@ -1,306 +1,334 @@
 
+/* =========================================
+   JUNAR JEWELS — MAIN JAVASCRIPT
+   Modern Editorial Luxury Experience
+========================================= */
+
 document.addEventListener("DOMContentLoaded", () => {
+  "use strict";
 
-    // =====================================
-    // 1. MOBILE NAVIGATION
-    // =====================================
+  /* -----------------------------------------
+     1. ELEMENTS
+  ----------------------------------------- */
 
-    const menuToggle = document.querySelector(".menu-toggle");
-    const mainNav = document.querySelector(".main-nav");
+  const header = document.querySelector(".site-header");
+  const menuToggle = document.querySelector(".menu-toggle");
+  const mainNav = document.querySelector(".main-nav");
+  const searchButton = document.querySelector(".search-button");
+  const heroImage = document.querySelector(".cinematic-image");
+  const whatsappLinks = document.querySelectorAll(".whatsapp-link");
 
-    if (menuToggle && mainNav) {
-
-        menuToggle.addEventListener("click", () => {
-
-            const isOpen = mainNav.classList.toggle("active");
-
-            menuToggle.setAttribute("aria-expanded", isOpen);
-
-            menuToggle.innerHTML = isOpen ? "✕" : "☰";
-
-        });
-
-        // Close menu after clicking a navigation link
-
-        mainNav.querySelectorAll("a").forEach(link => {
-
-            link.addEventListener("click", () => {
-
-                mainNav.classList.remove("active");
-
-                menuToggle.classList.remove("active");
-
-                menuToggle.setAttribute("aria-expanded", "false");
-
-                menuToggle.innerHTML = "☰";
-
-            });
-
-        });
-
-    }
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
 
 
-    // =====================================
-    // 2. SMOOTH SCROLLING
-    // =====================================
+  /* -----------------------------------------
+     2. STICKY HEADER
+  ----------------------------------------- */
 
-    document.querySelectorAll('a[href^="#"]').forEach(link => {
+  function updateHeader() {
+    if (!header) return;
 
-        link.addEventListener("click", event => {
+    header.classList.toggle("scrolled", window.scrollY > 40);
+  }
 
-            const targetId = link.getAttribute("href");
+  updateHeader();
 
-            if (!targetId || targetId === "#") return;
+  window.addEventListener("scroll", updateHeader, {
+    passive: true
+  });
 
-            const target = document.querySelector(targetId);
 
-            if (target) {
+  /* -----------------------------------------
+     3. MOBILE NAVIGATION
+  ----------------------------------------- */
 
-                event.preventDefault();
+  function closeMenu() {
+    if (!menuToggle || !mainNav) return;
 
-                target.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start"
-                });
+    menuToggle.classList.remove("active");
+    mainNav.classList.remove("active");
 
-            }
+    menuToggle.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("menu-open");
+  }
 
-        });
+  if (menuToggle && mainNav) {
+    menuToggle.setAttribute("aria-expanded", "false");
 
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("active");
+
+      menuToggle.classList.toggle("active", isOpen);
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+
+      document.body.classList.toggle("menu-open", isOpen);
     });
 
-
-    // =====================================
-    // 3. HEADER SCROLL EFFECT
-    // =====================================
-
-    const header = document.querySelector(".site-header");
-
-    function updateHeader() {
-
-        if (!header) return;
-
-        if (window.scrollY > 50) {
-
-            header.classList.add("scrolled");
-
-        } else {
-
-            header.classList.remove("scrolled");
-
-        }
-
-    }
-
-    window.addEventListener("scroll", updateHeader);
-
-    updateHeader();
-
-
-    // =====================================
-    // 4. SEARCH FUNCTION
-    // =====================================
-
-    const searchButton = document.querySelector(".search-button");
-
-    if (searchButton) {
-
-        searchButton.addEventListener("click", () => {
-
-            const searchTerm = prompt(
-                "What jewellery are you looking for?"
-            );
-
-            if (!searchTerm || !searchTerm.trim()) return;
-
-            const term = searchTerm.toLowerCase().trim();
-
-            const products = document.querySelectorAll(".product-card");
-
-            let found = false;
-
-            products.forEach(product => {
-
-                const productName = product.innerText.toLowerCase();
-
-                if (productName.includes(term)) {
-
-                    if (!found) {
-
-                        product.scrollIntoView({
-                            behavior: "smooth",
-                            block: "center"
-                        });
-
-                        found = true;
-
-                    }
-
-                    product.classList.add("search-highlight");
-
-                } else {
-
-                    product.classList.remove("search-highlight");
-
-                }
-
-            });
-
-            if (!found) {
-
-                alert("No matching jewellery found. Please try another search.");
-
-            }
-
-        });
-
-    }
-
-
-    // =====================================
-    // 5. WHATSAPP CONTACT
-    // =====================================
-
-    // Replace this with your official business WhatsApp number.
-    // Include country code, without + or spaces.
-
-    const WHATSAPP_NUMBER = "91XXXXXXXXXX";
-
-    const whatsappLinks = document.querySelectorAll(".whatsapp-link");
-
-    whatsappLinks.forEach(link => {
-
-        link.addEventListener("click", event => {
-
-            event.preventDefault();
-
-            if (WHATSAPP_NUMBER.includes("X")) {
-
-                alert("WhatsApp number will be activated soon.");
-
-                return;
-
-            }
-
-            const message = encodeURIComponent(
-                "Hello JUNAR JEWELS! I am interested in your 925 silver jewellery collection."
-            );
-
-            const whatsappURL =
-                `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
-
-            window.open(whatsappURL, "_blank", "noopener,noreferrer");
-
-        });
-
+    mainNav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", closeMenu);
     });
 
-
-    // =====================================
-    // 6. PRODUCT IMAGE LOADING
-    // =====================================
-
-    const productImages = document.querySelectorAll(
-        ".product-card img, .collection-card img"
-    );
-
-    productImages.forEach(img => {
-
-        img.addEventListener("error", () => {
-
-            img.classList.add("image-missing");
-
-            img.alt = "Product image coming soon";
-
-        });
-
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        closeMenu();
+      }
     });
-
-
-    // =====================================
-    // 7. FOOTER YEAR
-    // =====================================
-
-    const yearElement = document.getElementById("year");
-
-    if (yearElement) {
-
-        yearElement.textContent = new Date().getFullYear();
-
-    }
-
-
-    // =====================================
-    // 8. REVEAL ANIMATIONS
-    // =====================================
-
-    const revealElements = document.querySelectorAll(
-        ".collection-card, .product-card, .section-heading, .brand-intro, .about-section"
-    );
-
-    if ("IntersectionObserver" in window) {
-
-        const observer = new IntersectionObserver(
-            (entries, observerInstance) => {
-
-                entries.forEach(entry => {
-
-                    if (entry.isIntersecting) {
-
-                        entry.target.classList.add("visible");
-
-                        observerInstance.unobserve(entry.target);
-
-                    }
-
-                });
-
-            },
-            {
-                threshold: 0.12
-            }
-        );
-
-        revealElements.forEach(element => {
-
-            element.classList.add("reveal");
-
-            observer.observe(element);
-
-        });
-
-    } else {
-
-        revealElements.forEach(element => {
-
-            element.classList.add("visible");
-
-        });
-
-    }
-
-
-    // =====================================
-    // 9. IMAGE SEARCH HIGHLIGHT RESET
-    // =====================================
 
     document.addEventListener("click", event => {
-
-        if (!event.target.closest(".search-button")) {
-
-            // Keep the product highlight until another search.
-            // No action required here.
-
-        }
-
+      if (
+        mainNav.classList.contains("active") &&
+        !mainNav.contains(event.target) &&
+        !menuToggle.contains(event.target)
+      ) {
+        closeMenu();
+      }
     });
+  }
 
 
-    // =====================================
-    // WEBSITE INITIALIZED
-    // =====================================
+  /* -----------------------------------------
+     4. SMOOTH SCROLL
+  ----------------------------------------- */
 
-    console.log("JUNAR JEWELS website initialized.");
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener("click", event => {
+      const targetId = link.getAttribute("href");
+
+      if (!targetId || targetId === "#") return;
+
+      const target = document.querySelector(targetId);
+
+      if (!target) return;
+
+      event.preventDefault();
+
+      target.scrollIntoView({
+        behavior: reducedMotion ? "auto" : "smooth",
+        block: "start"
+      });
+    });
+  });
+
+
+  /* -----------------------------------------
+     5. REVEAL ANIMATIONS
+  ----------------------------------------- */
+
+  const revealElements = document.querySelectorAll(".reveal");
+
+  if ("IntersectionObserver" in window && !reducedMotion) {
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: "0px 0px -40px 0px"
+      }
+    );
+
+    revealElements.forEach(element => {
+      revealObserver.observe(element);
+    });
+  } else {
+    revealElements.forEach(element => {
+      element.classList.add("visible");
+    });
+  }
+
+
+  /* -----------------------------------------
+     6. CINEMATIC HERO IMAGE
+  ----------------------------------------- */
+
+  if (heroImage && !reducedMotion) {
+    let ticking = false;
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (ticking) return;
+
+        ticking = true;
+
+        window.requestAnimationFrame(() => {
+          const scrollPosition = window.scrollY;
+          const hero = heroImage.closest(".hero");
+
+          if (hero && scrollPosition < hero.offsetHeight) {
+            const movement = Math.min(scrollPosition * 0.12, 55);
+
+            heroImage.style.transform =
+              `translate3d(0, ${movement}px, 0) scale(1.04)`;
+          }
+
+          ticking = false;
+        });
+      },
+      { passive: true }
+    );
+  }
+
+
+  /* -----------------------------------------
+     7. PRODUCT SEARCH
+  ----------------------------------------- */
+
+  if (searchButton) {
+    searchButton.addEventListener("click", () => {
+      const searchTerm = window.prompt(
+        "Search JUNAR JEWELS products:"
+      );
+
+      if (!searchTerm || !searchTerm.trim()) return;
+
+      const query = searchTerm.trim().toLowerCase();
+
+      const productCards = document.querySelectorAll(
+        ".product-card, .collection-card"
+      );
+
+      let matchCount = 0;
+
+      productCards.forEach(card => {
+        const searchableText = card.textContent.toLowerCase();
+
+        card.classList.remove("search-highlight");
+
+        if (searchableText.includes(query)) {
+          card.classList.add("search-highlight");
+          matchCount++;
+
+          if (matchCount === 1) {
+            card.scrollIntoView({
+              behavior: reducedMotion ? "auto" : "smooth",
+              block: "center"
+            });
+          }
+        }
+      });
+
+      if (matchCount === 0) {
+        window.alert(
+          `No products found for "${searchTerm}". Please try another name.`
+        );
+      } else {
+        window.setTimeout(() => {
+          document.querySelectorAll(".search-highlight").forEach(card => {
+            card.classList.remove("search-highlight");
+          });
+        }, 3500);
+      }
+    });
+  }
+
+
+  /* -----------------------------------------
+     8. WHATSAPP ENQUIRY
+  ----------------------------------------- */
+
+  // Replace this placeholder with JUNAR JEWELS'
+  // official WhatsApp number, including country code.
+  // Example format for India: 91XXXXXXXXXX
+
+  const WHATSAPP_NUMBER = "91XXXXXXXXXX";
+
+  document.querySelectorAll(".product-card").forEach(card => {
+    const enquiryLink = card.querySelector(
+      'a[href*="wa.me"], .whatsapp-link'
+    );
+
+    if (!enquiryLink) return;
+
+    enquiryLink.addEventListener("click", event => {
+      if (WHATSAPP_NUMBER.includes("X")) {
+        event.preventDefault();
+
+        window.alert(
+          "WhatsApp enquiries are being set up. Please contact JUNAR JEWELS directly for now."
+        );
+      }
+    });
+  });
+
+  whatsappLinks.forEach(link => {
+    link.addEventListener("click", event => {
+      if (WHATSAPP_NUMBER.includes("X")) {
+        event.preventDefault();
+
+        window.alert(
+          "JUNAR JEWELS WhatsApp contact will be available soon."
+        );
+      }
+    });
+  });
+
+
+  /* -----------------------------------------
+     9. IMAGE ERROR HANDLING
+  ----------------------------------------- */
+
+  document.querySelectorAll("img").forEach(image => {
+    image.addEventListener("error", () => {
+      image.classList.add("image-missing");
+
+      image.style.opacity = "0.25";
+
+      console.warn(
+        "JUNAR JEWELS: Image could not load:",
+        image.getAttribute("src")
+      );
+    });
+  });
+
+
+  /* -----------------------------------------
+     10. FOOTER YEAR
+  ----------------------------------------- */
+
+  const yearElement = document.querySelector(".copyright");
+
+  if (yearElement) {
+    yearElement.textContent =
+      `© ${new Date().getFullYear()} JUNAR JEWELS. All rights reserved.`;
+  }
+
+
+  /* -----------------------------------------
+     11. ACCESSIBILITY
+  ----------------------------------------- */
+
+  document.querySelectorAll("img").forEach(image => {
+    if (!image.hasAttribute("loading")) {
+      image.loading = "lazy";
+    }
+  });
+
+  // Keep the main hero image immediately available.
+  const mainHeroImage = document.querySelector(".hero-image img");
+
+  if (mainHeroImage) {
+    mainHeroImage.loading = "eager";
+    mainHeroImage.fetchPriority = "high";
+  }
+
+
+  /* -----------------------------------------
+     12. INITIALIZATION
+  ----------------------------------------- */
+
+  console.log(
+    "%c JUNAR JEWELS ",
+    "background:#111;color:#d8bd83;padding:10px;font-size:16px;font-weight:bold;"
+  );
+
+  console.log("Modern Editorial Luxury Experience initialized.");
 
 });
