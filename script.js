@@ -1,734 +1,335 @@
 
-/* =====================================================
-   JUNAR JEWELS
-   MAIN JAVASCRIPT
-   Modern Editorial Luxury Experience
-===================================================== */
+/* =========================================
+   JUNAR JEWELS — WEBSITE JAVASCRIPT
+   Cinematic homepage | Mobile navigation
+   Scroll reveals | Video playback
+========================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    "use strict";
+  /* -------------------------------------
+     1. CURRENT YEAR IN FOOTER
+  ------------------------------------- */
 
-    /* =========================================
-       1. ELEMENTS
-    ========================================= */
+  const yearElement = document.getElementById("year");
 
-    const header = document.querySelector(".site-header");
-    const menuToggle = document.querySelector(".menu-toggle");
-    const mainNav = document.querySelector(".main-nav");
-    const searchButton = document.querySelector(".search-button");
-
-    const reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches;
+  if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
+  }
 
 
-    /* =========================================
-       2. STICKY HEADER
-    ========================================= */
+  /* -------------------------------------
+     2. MOBILE NAVIGATION
+  ------------------------------------- */
 
-    function updateHeader() {
+  const menuButton = document.querySelector(".menu-toggle");
+  const mainNav = document.querySelector(".main-nav");
 
-        if (!header) return;
+  if (menuButton && mainNav) {
 
-        header.classList.toggle(
-            "scrolled",
-            window.scrollY > 40
-        );
+    const closeMenu = () => {
+      mainNav.classList.remove("active");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Open navigation menu");
 
-    }
+      const icon = menuButton.querySelector("span");
 
-    updateHeader();
+      if (icon) {
+        icon.textContent = "☰";
+      }
+    };
 
-    window.addEventListener("scroll", updateHeader, {
-        passive: true
-    });
+    menuButton.addEventListener("click", () => {
 
+      const isOpen = mainNav.classList.toggle("active");
 
-    /* =========================================
-       3. MOBILE NAVIGATION
-    ========================================= */
+      menuButton.setAttribute("aria-expanded", String(isOpen));
 
-    function closeMenu() {
+      menuButton.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+      );
 
-        if (!menuToggle || !mainNav) return;
+      const icon = menuButton.querySelector("span");
 
-        menuToggle.classList.remove("active");
-        mainNav.classList.remove("active");
-
-        menuToggle.setAttribute(
-            "aria-expanded",
-            "false"
-        );
-
-        document.body.classList.remove("menu-open");
-
-    }
-
-
-    if (menuToggle && mainNav) {
-
-        menuToggle.setAttribute(
-            "aria-expanded",
-            "false"
-        );
-
-        menuToggle.addEventListener("click", () => {
-
-            const isOpen = mainNav.classList.toggle("active");
-
-            menuToggle.classList.toggle(
-                "active",
-                isOpen
-            );
-
-            menuToggle.setAttribute(
-                "aria-expanded",
-                String(isOpen)
-            );
-
-            document.body.classList.toggle(
-                "menu-open",
-                isOpen
-            );
-
-        });
-
-
-        mainNav.querySelectorAll("a").forEach(link => {
-
-            link.addEventListener("click", closeMenu);
-
-        });
-
-
-        document.addEventListener("keydown", event => {
-
-            if (event.key === "Escape") {
-                closeMenu();
-            }
-
-        });
-
-
-        document.addEventListener("click", event => {
-
-            if (
-                mainNav.classList.contains("active") &&
-                !mainNav.contains(event.target) &&
-                !menuToggle.contains(event.target)
-            ) {
-
-                closeMenu();
-
-            }
-
-        });
-
-    }
-
-
-    /* =========================================
-       4. SMOOTH SCROLL
-    ========================================= */
-
-    document.querySelectorAll('a[href^="#"]').forEach(link => {
-
-        link.addEventListener("click", event => {
-
-            const targetId = link.getAttribute("href");
-
-            if (!targetId || targetId === "#") return;
-
-            const target = document.querySelector(targetId);
-
-            if (!target) return;
-
-            event.preventDefault();
-
-            target.scrollIntoView({
-
-                behavior: reducedMotion ? "auto" : "smooth",
-
-                block: "start"
-
-            });
-
-        });
+      if (icon) {
+        icon.textContent = isOpen ? "✕" : "☰";
+      }
 
     });
 
 
-    /* =========================================
-       5. SCROLL REVEAL ANIMATIONS
-    ========================================= */
+    // Close menu after selecting a navigation link
 
-    const revealElements = document.querySelectorAll(".reveal");
+    mainNav.querySelectorAll("a").forEach(link => {
 
+      link.addEventListener("click", closeMenu);
 
-    if (
-        "IntersectionObserver" in window &&
-        !reducedMotion
-    ) {
-
-        const revealObserver = new IntersectionObserver(
-
-            (entries, observer) => {
-
-                entries.forEach(entry => {
-
-                    if (entry.isIntersecting) {
-
-                        entry.target.classList.add("visible");
-
-                        observer.unobserve(entry.target);
-
-                    }
-
-                });
-
-            },
-
-            {
-
-                threshold: 0.12,
-
-                rootMargin: "0px 0px -40px 0px"
-
-            }
-
-        );
+    });
 
 
-        revealElements.forEach(element => {
+    // Close menu when clicking outside it
 
-            revealObserver.observe(element);
+    document.addEventListener("click", event => {
+
+      if (
+        mainNav.classList.contains("active") &&
+        !mainNav.contains(event.target) &&
+        !menuButton.contains(event.target)
+      ) {
+        closeMenu();
+      }
+
+    });
+
+
+    // Close menu using Escape key
+
+    document.addEventListener("keydown", event => {
+
+      if (event.key === "Escape") {
+        closeMenu();
+      }
+
+    });
+
+  }
+
+
+  /* -------------------------------------
+     3. SMOOTH SCROLLING
+  ------------------------------------- */
+
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+
+    link.addEventListener("click", event => {
+
+      const targetId = link.getAttribute("href");
+
+      if (!targetId || targetId === "#") {
+        return;
+      }
+
+      const target = document.querySelector(targetId);
+
+      if (!target) {
+        return;
+      }
+
+      event.preventDefault();
+
+      target.scrollIntoView({
+        behavior: window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches ? "auto" : "smooth",
+        block: "start"
+      });
+
+    });
+
+  });
+
+
+  /* -------------------------------------
+     4. SCROLL REVEAL ANIMATIONS
+  ------------------------------------- */
+
+  const revealElements = document.querySelectorAll(".reveal");
+
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  if (prefersReducedMotion) {
+
+    revealElements.forEach(element => {
+      element.classList.add("visible");
+    });
+
+  } else if ("IntersectionObserver" in window) {
+
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+
+        entries.forEach(entry => {
+
+          if (entry.isIntersecting) {
+
+            entry.target.classList.add("visible");
+
+            observer.unobserve(entry.target);
+
+          }
 
         });
+
+      },
+      {
+        threshold: 0.12,
+        rootMargin: "0px 0px -35px 0px"
+      }
+    );
+
+    revealElements.forEach(element => {
+      revealObserver.observe(element);
+    });
+
+  } else {
+
+    // Fallback for older browsers
+
+    revealElements.forEach(element => {
+      element.classList.add("visible");
+    });
+
+  }
+
+
+  /* -------------------------------------
+     5. HERO VIDEO PLAYBACK
+  ------------------------------------- */
+
+  const heroVideo = document.querySelector(
+    ".hero-video-background"
+  );
+
+  if (heroVideo) {
+
+    heroVideo.muted = true;
+    heroVideo.playsInline = true;
+
+    const attemptVideoPlayback = () => {
+
+      if (document.hidden || prefersReducedMotion) {
+        return;
+      }
+
+      const playPromise = heroVideo.play();
+
+      if (playPromise !== undefined) {
+
+        playPromise.catch(() => {
+
+          // Some browsers may block autoplay.
+          // The browser's native video controls are
+          // intentionally not forced onto the design.
+
+        });
+
+      }
+
+    };
+
+
+    // Try playback once the page is ready
+
+    if (heroVideo.readyState >= 2) {
+
+      attemptVideoPlayback();
 
     } else {
 
-        revealElements.forEach(element => {
-
-            element.classList.add("visible");
-
-        });
+      heroVideo.addEventListener(
+        "canplay",
+        attemptVideoPlayback,
+        { once: true }
+      );
 
     }
 
 
-    /* =========================================
-       6. PINNED CINEMATIC SCROLL EXPERIENCE
-    ========================================= */
-
-    const story = document.querySelector(".scroll-story");
-
-    const storyStage = document.querySelector(
-        ".scroll-story-stage"
-    );
-
-    const storyImage = document.querySelector(
-        ".scroll-story-image img"
-    );
-
-    const storyPanels = Array.from(
-        document.querySelectorAll(".story-panel")
-    );
-
-    const storyProgress = document.querySelector(
-        ".story-progress-fill"
-    );
-
-    const storyNumber = document.querySelector(
-        ".story-progress-number"
-    );
-
-
-    if (
-        story &&
-        storyStage &&
-        storyPanels.length > 0
-    ) {
-
-        if (reducedMotion) {
-
-            // Keep all chapters accessible without scroll animation.
-            story.style.height = "auto";
-
-            storyStage.style.position = "relative";
-
-            storyStage.style.height = "auto";
-
-            storyStage.style.minHeight = "650px";
-
-            storyPanels.forEach((panel, index) => {
-
-                panel.classList.toggle(
-                    "active",
-                    index === 0
-                );
-
-                panel.setAttribute(
-                    "aria-hidden",
-                    String(index !== 0)
-                );
-
-            });
-
-        } else {
-
-            let storyTicking = false;
-
-            let activeStep = -1;
-
-
-            function updateStory() {
-
-                const rect = story.getBoundingClientRect();
-
-                const scrollDistance =
-                    story.offsetHeight - storyStage.offsetHeight;
-
-
-                const progress = scrollDistance > 0
-
-                    ? Math.min(
-                        1,
-                        Math.max(
-                            0,
-                            -rect.top / scrollDistance
-                        )
-                    )
-
-                    : 0;
-
-
-                // CINEMATIC IMAGE ZOOM
-
-                if (storyImage) {
-
-                    const scale = 1.08 + progress * 0.16;
-
-                    storyImage.style.setProperty(
-                        "--story-scale",
-                        scale.toFixed(3)
-                    );
-
-                }
-
-
-                // SCROLL PROGRESS BAR
-
-                if (storyProgress) {
-
-                    storyProgress.style.width =
-                        `${progress * 100}%`;
-
-                }
-
-
-                // THREE EDITORIAL CHAPTERS
-
-                const step = Math.min(
-
-                    storyPanels.length - 1,
-
-                    Math.floor(
-                        progress * storyPanels.length
-                    )
-
-                );
-
-
-                if (step !== activeStep) {
-
-                    activeStep = step;
-
-
-                    storyPanels.forEach((panel, index) => {
-
-                        const isActive =
-                            index === activeStep;
-
-                        panel.classList.toggle(
-                            "active",
-                            isActive
-                        );
-
-                        panel.setAttribute(
-                            "aria-hidden",
-                            String(!isActive)
-                        );
-
-                    });
-
-
-                    if (storyNumber) {
-
-                        storyNumber.textContent =
-                            `0${activeStep + 1} / 0${storyPanels.length}`;
-
-                    }
-
-                }
-
-
-                storyTicking = false;
-
-            }
-
-
-            function requestStoryUpdate() {
-
-                if (storyTicking) return;
-
-                storyTicking = true;
-
-                window.requestAnimationFrame(
-                    updateStory
-                );
-
-            }
-
-
-            // INITIAL STATE
-
-            storyPanels.forEach((panel, index) => {
-
-                panel.setAttribute(
-                    "aria-hidden",
-                    String(index !== 0)
-                );
-
-            });
-
-
-            updateStory();
-
-
-            // UPDATE WHILE SCROLLING
-
-            window.addEventListener(
-                "scroll",
-                requestStoryUpdate,
-                { passive: true }
-            );
-
-
-            // UPDATE AFTER SCREEN RESIZE
-
-            window.addEventListener(
-                "resize",
-                requestStoryUpdate
-            );
-
-        }
-
-    }
-
-
-    /* =========================================
-       7. CINEMATIC HERO PARALLAX
-    ========================================= */
-
-    const heroImage = document.querySelector(
-        ".cinematic-image"
-    );
-
-
-    if (heroImage && !reducedMotion) {
-
-        let heroTicking = false;
-
-
-        window.addEventListener("scroll", () => {
-
-            if (heroTicking) return;
-
-            heroTicking = true;
-
-
-            window.requestAnimationFrame(() => {
-
-                const hero = heroImage.closest(".hero");
-
-
-                if (
-                    hero &&
-                    window.scrollY < hero.offsetHeight
-                ) {
-
-                    const movement = Math.min(
-                        window.scrollY * 0.12,
-                        55
-                    );
-
-                    heroImage.style.transform =
-                        `translate3d(0, ${movement}px, 0) scale(1.04)`;
-
-                }
-
-
-                heroTicking = false;
-
-            });
-
-        }, {
-            passive: true
-        });
-
-    }
-
-
-    /* =========================================
-       8. PRODUCT SEARCH
-    ========================================= */
-
-    if (searchButton) {
-
-        searchButton.addEventListener("click", () => {
-
-            const searchTerm = window.prompt(
-                "Search JUNAR JEWELS products:"
-            );
-
-
-            if (
-                !searchTerm ||
-                !searchTerm.trim()
-            ) return;
-
-
-            const query = searchTerm.trim().toLowerCase();
-
-
-            const productCards = document.querySelectorAll(
-
-                ".product-card, .collection-card"
-
-            );
-
-
-            let matchCount = 0;
-
-
-            productCards.forEach(card => {
-
-                card.classList.remove(
-                    "search-highlight"
-                );
-
-
-                if (
-                    card.textContent
-                        .toLowerCase()
-                        .includes(query)
-                ) {
-
-                    card.classList.add(
-                        "search-highlight"
-                    );
-
-                    matchCount++;
-
-
-                    if (matchCount === 1) {
-
-                        card.scrollIntoView({
-
-                            behavior: reducedMotion
-                                ? "auto"
-                                : "smooth",
-
-                            block: "center"
-
-                        });
-
-                    }
-
-                }
-
-            });
-
-
-            if (matchCount === 0) {
-
-                window.alert(
-
-                    `No products found for "${searchTerm}". Please try another name.`
-
-                );
-
-            } else {
-
-                window.setTimeout(() => {
-
-                    document.querySelectorAll(
-                        ".search-highlight"
-                    ).forEach(card => {
-
-                        card.classList.remove(
-                            "search-highlight"
-                        );
-
-                    });
-
-                }, 3500);
-
-            }
-
-        });
-
-    }
-
-
-    /* =========================================
-       9. JUNAR JEWELS WHATSAPP
-    ========================================= */
-
-    const WHATSAPP_NUMBER = "919180251759";
-
-
-    const whatsappMessage = encodeURIComponent(
-
-        "Hello JUNAR JEWELS, I would like to know more about your collection."
-
-    );
-
-
-    const whatsappURL =
-
-        `https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}`;
-
-
-    document.querySelectorAll(".whatsapp-link").forEach(link => {
-
-        link.href = whatsappURL;
-
-        link.target = "_blank";
-
-        link.rel = "noopener noreferrer";
+    // Retry when the visitor returns to the page
+
+    document.addEventListener("visibilitychange", () => {
+
+      if (!document.hidden) {
+        attemptVideoPlayback();
+      } else {
+        heroVideo.pause();
+      }
 
     });
 
-
-    /* =========================================
-       10. JUNAR JEWELS INSTAGRAM
-    ========================================= */
-
-    const INSTAGRAM_URL =
-        "https://www.instagram.com/junar_jewels/";
+  }
 
 
-    document.querySelectorAll(".instagram-link").forEach(link => {
+  /* -------------------------------------
+     6. IMAGE ERROR HANDLING
+  ------------------------------------- */
 
-        link.href = INSTAGRAM_URL;
+  document.querySelectorAll("img").forEach(image => {
 
-        link.target = "_blank";
+    image.addEventListener("error", () => {
 
-        link.rel = "noopener noreferrer";
+      image.classList.add("image-error");
 
-    });
-
-
-    /* =========================================
-       11. IMAGE ERROR HANDLING
-    ========================================= */
-
-    document.querySelectorAll("img").forEach(image => {
-
-        image.addEventListener("error", () => {
-
-            image.classList.add("image-missing");
-
-            image.style.opacity = "0.25";
-
-
-            console.warn(
-
-                "JUNAR JEWELS: Image could not load:",
-
-                image.getAttribute("src")
-
-            );
-
-        });
+      console.warn(
+        "JUNAR image could not load:",
+        image.getAttribute("src")
+      );
 
     });
 
-
-    /* =========================================
-       12. FOOTER YEAR
-    ========================================= */
-
-    const yearElement = document.querySelector("#year");
+  });
 
 
-    if (yearElement) {
+  /* -------------------------------------
+     7. HEADER SCROLL EFFECT
+  ------------------------------------- */
 
-        yearElement.textContent =
-            new Date().getFullYear();
+  const header = document.querySelector(".site-header");
+
+  if (header) {
+
+    const updateHeader = () => {
+
+      header.classList.toggle(
+        "scrolled",
+        window.scrollY > 30
+      );
+
+    };
+
+    updateHeader();
+
+    window.addEventListener(
+      "scroll",
+      updateHeader,
+      { passive: true }
+    );
+
+  }
+
+
+  /* -------------------------------------
+     8. PREVENT EMPTY PRODUCT LINKS
+  ------------------------------------- */
+
+  document.querySelectorAll(".product-card").forEach(card => {
+
+    const enquiryLink = card.querySelector(".whatsapp-link");
+
+    if (enquiryLink) {
+
+      enquiryLink.setAttribute("target", "_blank");
+      enquiryLink.setAttribute("rel", "noopener");
 
     }
 
-
-    /* =========================================
-       13. IMAGE LOADING
-    ========================================= */
-
-    document.querySelectorAll("img").forEach(image => {
-
-        if (
-            !image.hasAttribute("loading") &&
-            !image.closest(".hero-image")
-        ) {
-
-            image.loading = "lazy";
-
-        }
-
-    });
+  });
 
 
-    // Keep the main hero image immediately available.
+  /* -------------------------------------
+     9. CONSOLE MESSAGE
+  ------------------------------------- */
 
-    const mainHeroImage = document.querySelector(
-        ".hero-image img"
-    );
+  console.log(
+    "%c JUNAR JEWELS ",
+    "background:#111;color:#c6a66b;padding:8px 14px;font-size:14px;font-weight:bold;"
+  );
 
-
-    if (mainHeroImage) {
-
-        mainHeroImage.loading = "eager";
-
-        mainHeroImage.fetchPriority = "high";
-
-    }
-
-
-    /* =========================================
-       14. INITIALIZATION
-    ========================================= */
-
-    console.log(
-
-        "%c JUNAR JEWELS ",
-
-        "background:#111;color:#d8bd83;padding:10px;font-size:16px;font-weight:bold;"
-
-    );
-
-
-    console.log(
-        "Modern Editorial Luxury Experience initialized."
-    );
-
-    console.log(
-        "Cinematic Scroll Experience initialized."
-    );
-
-    console.log(
-        "WhatsApp and Instagram integrations initialized."
-    );
+  console.log(
+    "The art of silver. Designed to be remembered."
+  );
 
 });
